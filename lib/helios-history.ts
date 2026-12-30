@@ -1,33 +1,40 @@
-import { clerkClient } from '@clerk/nextjs/server'
+import 'server-only'
+import { desc, eq } from 'drizzle-orm'
 import { analysisSchema, type Analysis } from '@/lib/helios'
-import { z } from 'zod'
+import { db } from '@/lib/db'
+import { heliosAnalysis } from '@/lib/db/schema'
 
 export type HistoryItem = { id: string; patientLabel: string; createdAt: string; analysis: Analysis | null }
 
-const MAX_HISTORY = 5
+const HISTORY_LIMIT = 25
 
-const historySchema = z.array(
-  z.object({
-    id: z.string(),
-    patientLabel: z.string(),
-    createdAt: z.string(),
-    analysis: analysisSchema.nullable(),
-  }),
-)
-
-// Clerk private metadata is server-only and scoped to the signed-in user, so each
-// clinician only ever reads and writes their own recent analyses.
+// Every query is scoped to the Clerk user ID verified by the caller, so a
+// clinician can only ever read or write their own analyses.
 export async function getHistory(userId: string): Promise<HistoryItem[]> {
-  const client = await clerkClient()
-  const user = await client.users.getUser(userId)
-  const parsed = historySchema.safeParse(user.privateMetadata?.heliosHistory)
-  return parsed.success ? parsed.data : []
+  const rows = await db
+    .select()
+    .from(heliosAnalysis)
+    .where(eq(heliosAnalysis.userId, userId))
+    .orderBy(desc(heliosAnalysis.createdAt))
+    .limit(HISTORY_LIMIT)
+
+  return rows.map((row) => {
+    const parsed = analysisSchema.safeParse(row.analysis)
+    return {
+      id: row.id,
+      patientLabel: row.patientLabel,
+      createdAt: row.createdAt.toISOString(),
+      analysis: parsed.success ? parsed.data : null,
+    }
+  })
 }
 
 export async function appendHistory(userId: string, item: HistoryItem): Promise<void> {
-  const current = await getHistory(userId)
-  const client = await clerkClient()
-  await client.users.updateUserMetadata(userId, {
-    privateMetadata: { heliosHistory: [item, ...current].slice(0, MAX_HISTORY) },
+  await db.insert(heliosAnalysis).values({
+    id: item.id,
+    userId,
+    patientLabel: item.patientLabel,
+    analysis: item.analysis,
+    createdAt: new Date(item.createdAt),
   })
 }
