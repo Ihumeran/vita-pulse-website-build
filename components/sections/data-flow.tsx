@@ -11,7 +11,7 @@ const STAGES = [
 export function DataFlow() {
   const reduce = useReducedMotion()
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-foreground/10 bg-card p-5 md:p-6">
+    <div className="flex flex-col gap-4 rounded-3xl glass-card p-5 md:p-6">
       <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Module A data path</p>
       <ol className="relative grid gap-6 md:grid-cols-3 md:gap-4">
         <div className="absolute left-0 right-0 top-[9px] hidden h-px bg-foreground/15 md:block" aria-hidden="true">

@@ -75,7 +75,7 @@ export function Vocaloid() {
           {SCRIPTS.map((s) => {
             const active = speaking === s.id
             return (
-              <li key={s.id} className="flex flex-col gap-5 rounded-3xl border border-foreground/10 bg-card p-6">
+              <li key={s.id} className="flex flex-col gap-5 rounded-3xl glass-card p-6">
                 <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                   <span className={cn('size-1.5 rounded-full', TONE_CLASS[s.tone])} aria-hidden="true" />
                   {s.trigger}

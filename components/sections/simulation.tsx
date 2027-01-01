@@ -16,14 +16,14 @@ export function Simulation({ models }: { models: Record<ModelKey, string | null>
   return (
     <section id="simulation" className="scroll-mt-24 px-5 pb-40 pt-24 md:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
-        <SectionHeading index="07" eyebrow="Simulation" title="Watch the loop close in 3D.">
+        <SectionHeading index="08" eyebrow="Simulation" title="Watch the loop close in 3D.">
           <p>
             The full web-sim runs a scripted emergency end to end. If it cannot load inside this page, open it full
             screen or explore the local anatomy models instead.
           </p>
         </SectionHeading>
 
-        <div className="flex flex-col gap-3 rounded-[2rem] border border-foreground/10 bg-card p-3">
+        <div className="flex flex-col gap-3 rounded-[2rem] glass-card p-3">
           <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-1">
             <div role="tablist" aria-label="Simulation source" className="flex gap-1 rounded-full bg-secondary p-1">
               {(['web', 'local'] as const).map((m) => (

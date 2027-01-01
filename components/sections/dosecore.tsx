@@ -7,8 +7,8 @@ import { DataFlow } from './data-flow'
 
 export function DoseCore({ moduleA, moduleB }: { moduleA: string | null; moduleB: string | null }) {
   return (
-    <section id="dosecore" className="scroll-mt-24 px-5 py-24 md:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12">
+    <section aria-label="Hardware modules" className="px-5 py-20 md:px-8">
+      <div id="pulsenode" className="mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-12">
         <SectionHeading index="06" eyebrow="Hardware" title="Two implants. One pocket. Built to fail safe.">
           <p>
             PulseNode (Module A) senses. DoseCore (Module B) responds. They share a subcutaneous pocket below the left
@@ -29,7 +29,9 @@ export function DoseCore({ moduleA, moduleB }: { moduleA: string | null; moduleB
         />
 
         <DataFlow />
+      </div>
 
+      <div id="dosecore" className="mx-auto mt-12 flex max-w-6xl scroll-mt-24 flex-col gap-12">
         <ModulePanel
           code="DC-M02-B"
           name="DoseCore"
@@ -42,7 +44,7 @@ export function DoseCore({ moduleA, moduleB }: { moduleA: string | null; moduleB
           layers={MODULE_B_LAYERS}
         />
 
-        <figure className="flex flex-col gap-4 overflow-hidden rounded-3xl border border-foreground/10 bg-card p-3">
+        <figure className="glass-card flex flex-col gap-4 overflow-hidden rounded-3xl p-3">
           <SafeImage
             src={IMAGE_SLOTS.refillSteps.src}
             alt="Four-step DoseCore refill protocol: ultrasound targeting, RFID cartridge handshake, Huber needle insertion, post-refill telemetry sync"

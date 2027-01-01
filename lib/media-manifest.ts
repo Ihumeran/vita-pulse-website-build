@@ -60,19 +60,23 @@ export const IMAGE_SLOTS = {
     title: 'Transcutaneous Refill Protocol',
     caption: 'Ultrasound targeting, RFID handshake, Huber needle refill, telemetry sync.',
   },
+  howPulseNode: {
+    id: 'how-pulsenode',
+    src: '/uploads/images/how-it-works/pulsenode-sensing.png',
+    title: 'PulseNode (Module A) — Physiological Sensing Architecture',
+    caption: 'Subcutaneous multi-sensor array for continuous hyperacute cardiac and hemodynamic monitoring.',
+  },
+  howDoseCore: {
+    id: 'how-dosecore',
+    src: '/uploads/images/how-it-works/dosecore-delivery.png',
+    title: 'DoseCore (Module B) — Targeted Arterial Delivery',
+    caption: 'Reservoir to SVC, transit through the heart, shear-activated release at a coronary blockage.',
+  },
 } satisfies Record<string, ImageSlot>
 
 export const MODEL_SLOTS = {
-  moduleA: {
-    id: 'module-a',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Module%20A-%20Actual%20Product-AWpmZUK6BqDkDn9p8hzljOG4FZH5Zr.glb',
-    title: 'PulseNode',
-  },
-  moduleB: {
-    id: 'module-b',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Module%20B-%20Actual%20Product-ZY9Lhx4eURGpzsk74SEiqNyUFchEL8.glb',
-    title: 'DoseCore',
-  },
+  moduleA: { id: 'module-a', src: '/uploads/models/module-a.glb', title: 'PulseNode' },
+  moduleB: { id: 'module-b', src: '/uploads/models/module-b.glb', title: 'DoseCore' },
   beatingHeart: { id: 'beating-heart', src: '/uploads/models/Beating heart.glb', title: 'Beating Heart' },
   circulatory: { id: 'circulatory', src: '/uploads/models/CirculatorySystem.glb', title: 'Circulatory System' },
   anatomicalHeart: {

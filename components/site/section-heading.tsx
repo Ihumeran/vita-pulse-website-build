@@ -12,7 +12,7 @@ export function SectionHeading({
   children?: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-4 md:max-w-3xl">
+    <div className="reveal flex flex-col gap-4 md:max-w-3xl">
       <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
         <span className="text-telemetry">{index}</span>
         <span className="h-px w-8 bg-foreground/15" aria-hidden="true" />
