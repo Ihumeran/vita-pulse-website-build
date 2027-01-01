@@ -134,14 +134,64 @@
 @layer utilities {
   .glass {
     background: color-mix(in oklch, var(--background) 62%, transparent);
-    backdrop-filter: blur(28px) saturate(1.6);
-    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    backdrop-filter: blur(40px) saturate(1.7);
+    -webkit-backdrop-filter: blur(40px) saturate(1.7);
+  }
+  .glass-card {
+    background: oklch(1 0 0 / 0.62);
+    border: 1px solid oklch(0.2 0.01 250 / 0.08);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.75), 0 1px 2px rgb(15 23 42 / 0.04);
+    backdrop-filter: blur(40px) saturate(1.7);
+    -webkit-backdrop-filter: blur(40px) saturate(1.7);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .glass-card:hover {
+    border-color: oklch(0.2 0.01 250 / 0.16);
+  }
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
   }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
 }
 
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports not (animation-timeline: view()) {
+  .reveal { animation: none; }
+}
+
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reveal { animation: none; }
+}
+
+.helios-ice {
+  --background: oklch(0.975 0.014 222);
+  --foreground: oklch(0.28 0.03 252);
+  --card: oklch(1 0 0 / 0.55);
+  --card-foreground: oklch(0.28 0.03 252);
+  --primary: oklch(0.3 0.035 252);
+  --primary-foreground: oklch(0.99 0.005 222);
+  --secondary: oklch(0.95 0.02 222);
+  --muted: oklch(0.95 0.02 222);
+  --muted-foreground: oklch(0.47 0.03 250);
+  --border: oklch(1 0 0 / 0.95);
+  --ring: oklch(0.66 0.09 225);
+  --telemetry: oklch(0.58 0.11 228);
+  background: var(--background);
+  color: var(--foreground);
+}
+.helios-ice .ice-glass {
+  background: oklch(0.99 0.008 222 / 0.6);
+  border: 1px solid oklch(1 0 0 / 0.95);
+  box-shadow: 0 1px 0 oklch(1 0 0) inset, 0 12px 40px -24px oklch(0.45 0.06 240 / 0.35);
+  backdrop-filter: blur(40px) saturate(1.5);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5);
 }

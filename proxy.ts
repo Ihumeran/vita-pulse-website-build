@@ -7,7 +7,7 @@ const isWorkspaceRoute = createRouteMatcher(['/helios-ai/workspace(.*)'])
 export default clerkMiddleware(async (auth, req) => {
   if (!isWorkspaceRoute(req)) return
   const { userId } = await auth()
-  if (!userId) return NextResponse.redirect(new URL('/helios-ai', req.url))
+  if (!userId) return NextResponse.redirect(new URL('/helios-ai/sign-in', req.url))
 })
 
 export const config = {

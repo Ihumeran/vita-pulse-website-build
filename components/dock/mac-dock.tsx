@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'motion/react'
-import { AudioLines, BookOpen, BrainCircuit, HeartPulse, MonitorPlay, Radar, Syringe, type LucideIcon } from 'lucide-react'
+import {
+  Activity,
+  AudioLines,
+  BookOpen,
+  BrainCircuit,
+  FileText,
+  HeartPulse,
+  MonitorPlay,
+  Radar,
+  Syringe,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export const DOCK_TABS: { id: string; label: string; hint: string; icon: LucideIcon }[] = [
@@ -11,8 +23,11 @@ export const DOCK_TABS: { id: string; label: string; hint: string; icon: LucideI
   { id: 'helios', label: 'HELIOS AI', hint: 'Reasoning layer', icon: BrainCircuit },
   { id: 'vocaloid', label: 'Vocaloid', hint: 'Voice guidance', icon: AudioLines },
   { id: 'lusco', label: 'Lusco', hint: 'Telemetry companion', icon: Radar },
-  { id: 'dosecore', label: 'DoseCore', hint: 'Modules A & B', icon: Syringe },
+  { id: 'pulsenode', label: 'PulseNode', hint: 'Module A · Sensing', icon: Activity },
+  { id: 'dosecore', label: 'DoseCore', hint: 'Module B · Response', icon: Syringe },
+  { id: 'how-it-works', label: 'How It Works', hint: 'Sensing to delivery', icon: Workflow },
   { id: 'simulation', label: 'Simulation', hint: '3D web-sim', icon: MonitorPlay },
+  { id: 'synopsis', label: 'Synopsis', hint: 'Full blueprint', icon: FileText },
 ]
 
 function DockItem({

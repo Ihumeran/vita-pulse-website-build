@@ -38,7 +38,7 @@ export function Introduction({ synopsisAvailable }: { synopsisAvailable: boolean
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[2rem] border border-foreground/10 bg-card">
+        <div className="relative overflow-hidden rounded-[2rem] glass-card">
           <div className="grid md:grid-cols-[1.15fr_1fr]">
             <SafeImage
               src={IMAGE_SLOTS.dualPlacement.src}

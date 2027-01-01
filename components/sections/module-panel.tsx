@@ -55,7 +55,7 @@ export function ModulePanel({
 
   return (
     <article className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-      <div className="flex flex-col gap-3 rounded-3xl border border-foreground/10 bg-card p-3">
+      <div className="flex flex-col gap-3 rounded-3xl glass-card p-3">
         <div className="flex items-center justify-between gap-3 px-2 pt-1">
           <div className="flex items-baseline gap-2">
             <h3 className="text-lg font-semibold">{name}</h3>
@@ -107,7 +107,7 @@ export function ModulePanel({
         </p>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-3xl border border-foreground/10 bg-card p-5">
+      <div className="flex flex-col gap-3 rounded-3xl glass-card p-5">
         <div className="flex flex-col gap-1">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Layer inspector</p>
           <p className="text-xs leading-relaxed text-muted-foreground">Select a layer to isolate its 3D part.</p>

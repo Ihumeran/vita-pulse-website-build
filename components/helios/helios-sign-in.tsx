@@ -10,12 +10,12 @@ export function HeliosSignIn() {
       signUpForceRedirectUrl="/helios-ai/workspace"
       appearance={{
         variables: {
-          colorPrimary: 'oklch(0.76 0.12 215)',
-          colorBackground: 'oklch(0.2 0.01 250)',
-          colorForeground: 'oklch(0.97 0 0)',
-          colorMutedForeground: 'oklch(0.75 0.01 250)',
-          colorInput: 'oklch(0.25 0.01 250)',
-          colorInputForeground: 'oklch(0.97 0 0)',
+          colorPrimary: 'oklch(0.3 0.035 252)',
+          colorBackground: 'oklch(0.99 0.008 222)',
+          colorForeground: 'oklch(0.28 0.03 252)',
+          colorMutedForeground: 'oklch(0.47 0.03 250)',
+          colorInput: 'oklch(1 0 0)',
+          colorInputForeground: 'oklch(0.28 0.03 252)',
           borderRadius: '0.9rem',
         },
       }}

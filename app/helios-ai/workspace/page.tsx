@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function WorkspacePage() {
   const { userId } = await auth()
-  if (!userId) redirect('/helios-ai')
+  if (!userId) redirect('/helios-ai/sign-in')
 
   const [user, history] = await Promise.all([currentUser(), getHistory(userId)])
   const userName =
