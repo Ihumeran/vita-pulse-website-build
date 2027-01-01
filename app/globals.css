@@ -46,8 +46,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), 'Geist', system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace;
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
   --color-telemetry: var(--telemetry);
   --color-drift: var(--drift);
   --color-occlusion: var(--occlusion);
